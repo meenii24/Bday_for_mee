@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Fireworks Celebration</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #08000d;
+    font-family: 'Georgia', serif;
+    color: white;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+    padding: 20px;
+}
+
+#word {
+    font-size: clamp(2.5rem, 9vw, 6rem);
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #fff1b8;
+    text-shadow:
+        0 0 10px #ffca48,
+        0 0 25px #ff9d00,
+        0 0 50px #ff4500;
+    opacity: 0;
+    transform: scale(0.2);
+    transition: all 1s ease;
+}
+
+#word.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#subtitle {
+    margin-top: 25px;
+    font-size: clamp(1rem, 4vw, 2rem);
+    color: #ffb6c1;
+    letter-spacing: 3px;
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+
+#subtitle.show {
+    opacity: 1;
+}
+
+button {
+    pointer-events: auto;
+    margin-top: 45px;
+    padding: 15px 35px;
+    border: 2px solid gold;
+    border-radius: 35px;
+    background: linear-gradient(45deg, #8b0000, #d4a017);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 20px gold;
+    opacity: 0;
+    transition: 1s;
+}
+
+button.show {
+    opacity: 1;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+    <div id="word">HAPPY</div>
+    <div id="subtitle">A SPECIAL DAY FOR SOMEONE SPECIAL ❤️</div>
+    <button id="continue" onclick="nextPage()">
+        Continue to Celebration ❤️
+    </button>
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+let rockets = [];
+
+const colors = [
+    "#ff1744",
+    "#ffd700",
+    "#ff69b4",
+    "#00e5ff",
+    "#ffffff",
+    "#ff8c00"
+];
+
+function launchFirework(x, y) {
+    let color = colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 90; i++) {
+        let angle = Math.random() * Math.PI * 2;
+        let speed = Math.random() * 5 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            size: Math.random() * 3 + 1,
+            color: color
+        });
+    }
+}
+
+function randomFirework() {
+    launchFirework(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height * 0.65
+    );
+}
+
+function animate() {
+    ctx.fillStyle = "rgba(8, 0, 13, 0.18)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.alpha -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Birthday word sequence
+const words = [
+    "HAPPY",
+    "BIRTHDAY",
+    "YOU ARE SPECIAL",
+    "MAKE A WISH",
+    "HAPPY BIRTHDAY ❤️"
+];
+
+let currentWord = 0;
+
+const wordElement = document.getElementById("word");
+const subtitle = document.getElementById("subtitle");
+const continueBtn = document.getElementById("continue");
+
+function showWord() {
+    wordElement.classList.remove("show");
+
+    setTimeout(() => {
+        wordElement.textContent = words[currentWord];
+        wordElement.classList.add("show");
+
+        // Fireworks around the displayed word
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                launchFirework(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height * 0.65
+                );
+            }, i * 250);
+        }
+
+        if (currentWord === 0) {
+            subtitle.classList.add("show");
+        }
+
+        if (currentWord === words.length - 1) {
+            continueBtn.classList.add("show");
+        }
+
+    }, 700);
+}
+
+showWord();
+
+const sequence = setInterval(() => {
+    currentWord++;
+
+    if (currentWord >= words.length) {
+        clearInterval(sequence);
+        return;
+    }
+
+    showWord();
+
+}, 3500);
+
+// Background fireworks
+setInterval(randomFirework, 650);
+
+// Navigate to your second page
+function nextPage() {
+    window.location.href = "mywish.html";
+}
+
+</script>
+</body>
+</html>

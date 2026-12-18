@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Baby</title>
+    <!-- Google Font for elegant cursive header -->
+    
+    <style>
+        /* --- Reset & Core Layout --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #111;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- Fullscreen Background Strategy --- */
+        .bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 1. Add your couple photo file name or web URL inside url('...') below */
+            background-image: url('imagepic.jpg'), linear-gradient(135deg,#8A0F4A,#C2185B);
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        /* Dark overlay shield to ensure text remains highly readable */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+            z-index: 2;
+        }
+
+        /* --- Foreground Content Layout --- */
+        .content-card {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #ffffff;
+            max-width: 650px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .date-display {
+            font-size: 1.1rem;
+            letter-spacing: 5px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .main-title {
+            font-family: 'Brush Script MT','Segoe Script',cursive;
+            font-size: 4.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .message-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 45px;
+            padding: 0 20px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .sparkle-icon {
+            color: #fcd34d;
+            margin-left: 3px;
+        }
+
+        /* --- Glassmorphism Action Button --- */
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .action-link::before {
+            content: '✦';
+            margin-right: 10px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .action-link:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .action-link:active {
+            transform: translateY(1px);
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 3.2rem;
+            }
+            .message-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            .action-link {
+                padding: 12px 30px;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Visual Layer Elements -->
+    <div class="bg-container"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Interface Content Panel -->
+    <div class="content-card">
+        <div class="date-display">19 . 12 . 2008</div>
+        
+        <h1 class="main-title">Happy Birthday Baby</h1>
+        
+        <p class="message-text">
+            Let's make more memories,cherishing all our beautiful memories. <span class="sparkle-icon">✨</span><br>
+            I love you more than you know dear.
+        </p>
+        
+        <!-- 2. Update 'next_page.html' to target your actual file route -->
+        <a href="5thsample.html" class="action-link">Click to proceed</a>
+    </div>
+
+</body>
+</html>

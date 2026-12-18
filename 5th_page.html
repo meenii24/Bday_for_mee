@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #dfd5c6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .card {
+            background-color: #e5d1a9;
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            aspect-ratio: 3 / 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card::before {
+            content: '★';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #b59963;
+            font-size: 24px;
+        }
+
+        .card h1 {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 2.5rem;
+            color: #2c2519;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-family: 'Georgia', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #3d3425;
+            margin-bottom: 15px;
+        }
+
+        .card .signature {
+            margin-top: auto;
+            text-align: left;
+        }
+
+        .card .signature h2 {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 1.8rem;
+            color: #2c2519;
+            margin-bottom: 5px;
+        }
+
+        .card .signature p {
+            font-size: 0.95rem;
+            color: #4a3f2e;
+        }
+
+        /* Right Side: Media Layout */
+        .media-side {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .media-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .media-box {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .action-btn {
+            background-color: #a80038;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn:hover {
+            background-color: #80002c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Left Section: Letter/Card -->
+        <div class="card">
+            <h1>Birthday</h1>
+            <div>
+                <p>...is just a day . You make every single day beautiful just by being in it. Your warmth, your smile, and every moment with you is a treasure I cherish deeply.Thank you for that dear.</p>
+                <p>Wishing you infinite laughter and joy. I'm so lucky to have you. You are my greatest blessing.</p>
+            </div>
+            <div class="signature">
+                <h2>Forever Yours,</h2>
+                <p>With All My Love ❤️</p>
+            </div>
+        </div>
+
+        <!-- Right Section: Media & Button -->
+        <div class="media-side">
+            <div class="media-grid">
+                <!-- Replace src with your image links -->
+                <div class="media-box">
+                    <img src="flowers.webp" alt="Memory">
+                </div>
+                <div class="media-box">
+                    <img src="class-img.jpeg" alt="Memory" style="object-position:top">
+                </div>
+            </div>
+            <button class="action-btn" onclick="window.location.href='sorry.html'">Dark truth ❤️</button>
+
+        </div>
+    </div>
+
+</body>
+</html>

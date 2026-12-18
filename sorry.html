@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+html,body{width:100%;min-height:100%;background:linear-gradient(160deg,#fdeef4 0%,#f3dcec 55%,#e6d3f2 100%)}
+body{display:flex;justify-content:center;align-items:center;padding:20px;min-height:100vh}
+.card{background:rgba(255,255,255,.88);max-width:560px;width:100%;padding:38px 34px;border-radius:18px;
+ box-shadow:0 12px 34px rgba(138,15,74,.18);text-align:center;border:1px solid rgba(255,255,255,.6)}
+.emoji{font-size:2.4rem;animation:float 2.6s ease-in-out infinite;display:inline-block}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:normal;color:#8A0F4A;font-size:2.3rem;margin:8px 0 6px}
+.line{width:60px;height:3px;background:#c2185b;border-radius:2px;margin:10px auto 22px}
+.msg p{font-family:Georgia,serif;color:#3d2a35;font-size:1.05rem;line-height:1.85;margin-bottom:14px;
+ opacity:0;transform:translateY(8px);animation:fadeIn .9s ease forwards}
+.msg p:nth-child(1){animation-delay:.4s}.msg p:nth-child(2){animation-delay:2s}
+.msg p:nth-child(3){animation-delay:3.6s}.msg p:nth-child(4){animation-delay:5.2s}
+.sign{font-family:Georgia,serif;font-style:italic;color:#8A0F4A;font-size:1.3rem;margin-top:8px;
+ opacity:0;animation:fadeIn .9s ease 6.8s forwards}
+.btns{margin-top:24px;opacity:0;animation:fadeIn .9s ease 7.6s forwards}
+button{border:0;border-radius:30px;padding:13px 30px;font-size:1rem;font-weight:700;cursor:pointer;
+ background:#c2185b;color:#fff;box-shadow:0 6px 16px rgba(194,24,91,.35);transition:.2s}
+button:hover{background:#a80038;transform:translateY(-2px)}
+@keyframes fadeIn{to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(max-width:480px){.card{padding:28px 20px}h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="emoji">🥺💗</span>
+  <h1>I'm Sorry, Baby</h1>
+  <div class="line"></div>
+  <!-- EDIT YOUR MESSAGE: change the text inside each <p> below -->
+  <div class="msg">
+    <p>I know I haven't given you the attention you deserve, and I haven't spent as much time with you as I should have. You never asked for much, and I still let you down.</p>
+    <p>You were always there for me, and I took that for granted. That wasn't fair to you, and I'm truly sorry for the times you felt ignored or unimportant.</p>
+    <p>You are never a "when I get free" person. You are my priority, and I want to show it with my time, my attention, and my effort, not just with words.</p>
+    <p>Please forgive me, and let me make it up to you. I promise to try harder every single day.</p>
+  </div>
+  <!-- EDIT YOUR SIGN-OFF -->
+  <div class="sign">Always yours, Moni❤️</div>
+  <div class="btns"><button onclick="window.location.href='fireworks2.html'">Can you forgive 💞</button></div>
+</div>
+</body>
+</html>
